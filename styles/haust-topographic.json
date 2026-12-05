@@ -17,6 +17,7 @@
    "iconTransit": "#405664",
    "iconPlace": "#6B6156",
    "iconGlyph": "#F6F8FA",
+   "shieldIBand": "#973D27",
    "name": "Haust Topographic",
    "land": "#EFEDE6",
    "water": "#B6D1D5",
@@ -8955,10 +8956,37 @@
     [
      "<=",
      [
-      "get",
-      "ref_length"
+      "length",
+      [
+       "case",
+       [
+        "==",
+        [
+         "slice",
+         [
+          "get",
+          "ref"
+         ],
+         0,
+         2
+        ],
+        "I "
+       ],
+       [
+        "slice",
+        [
+         "get",
+         "ref"
+        ],
+        2
+       ],
+       [
+        "get",
+        "ref"
+       ]
+      ]
      ],
-     6
+     3
     ],
     [
      "step",
@@ -9054,31 +9082,91 @@
     "text-font": [
      "Roboto Condensed Bold"
     ],
-    "text-size": 10.5,
-    "text-letter-spacing": 0.03,
+    "text-size": 9,
+    "text-letter-spacing": 0.02,
     "text-rotation-alignment": "viewport",
     "text-pitch-alignment": "viewport",
+    "icon-rotation-alignment": "viewport",
+    "text-padding": 10,
     "icon-image": [
+     "concat",
+     [
+      "match",
+      [
+       "get",
+       "network"
+      ],
+      "us-interstate",
+      "shield-i",
+      "us-highway",
+      "shield-us",
+      "us-state",
+      "shield-s",
+      "shield"
+     ],
+     [
+      "case",
+      [
+       ">=",
+       [
+        "length",
+        [
+         "case",
+         [
+          "==",
+          [
+           "slice",
+           [
+            "get",
+            "ref"
+           ],
+           0,
+           2
+          ],
+          "I "
+         ],
+         [
+          "slice",
+          [
+           "get",
+           "ref"
+          ],
+          2
+         ],
+         [
+          "get",
+          "ref"
+         ]
+        ]
+       ],
+       3
+      ],
+      "-3",
+      "-2"
+     ]
+    ],
+    "text-offset": [
      "match",
      [
       "get",
       "network"
      ],
      "us-interstate",
-     "shield-i",
-     "us-state",
-     "shield-s",
-     "shield"
-    ],
-    "icon-text-fit": "both",
-    "icon-text-fit-padding": [
-     2,
-     4.5,
-     1.5,
-     4.5
-    ],
-    "icon-rotation-alignment": "viewport",
-    "text-padding": 12
+     [
+      "literal",
+      [
+       0,
+       0.12
+      ]
+     ],
+     [
+      "literal",
+      [
+       0,
+       0.02
+      ]
+     ]
+    ]
    },
    "paint": {
     "text-color": [
@@ -9091,6 +9179,204 @@
      "#F6F8FA",
      "#1F1D18"
     ]
+   }
+  },
+  {
+   "id": "label-shield-long",
+   "type": "symbol",
+   "source": "osm",
+   "source-layer": "transportation_name",
+   "minzoom": 7,
+   "filter": [
+    "all",
+    [
+     "has",
+     "ref"
+    ],
+    [
+     "all",
+     [
+      ">",
+      [
+       "length",
+       [
+        "case",
+        [
+         "==",
+         [
+          "slice",
+          [
+           "get",
+           "ref"
+          ],
+          0,
+          2
+         ],
+         "I "
+        ],
+        [
+         "slice",
+         [
+          "get",
+          "ref"
+         ],
+         2
+        ],
+        [
+         "get",
+         "ref"
+        ]
+       ]
+      ],
+      3
+     ],
+     [
+      "<=",
+      [
+       "length",
+       [
+        "case",
+        [
+         "==",
+         [
+          "slice",
+          [
+           "get",
+           "ref"
+          ],
+          0,
+          2
+         ],
+         "I "
+        ],
+        [
+         "slice",
+         [
+          "get",
+          "ref"
+         ],
+         2
+        ],
+        [
+         "get",
+         "ref"
+        ]
+       ]
+      ],
+      6
+     ]
+    ],
+    [
+     "step",
+     [
+      "zoom"
+     ],
+     [
+      "==",
+      [
+       "get",
+       "class"
+      ],
+      "motorway"
+     ],
+     10,
+     [
+      "match",
+      [
+       "get",
+       "class"
+      ],
+      [
+       "motorway",
+       "trunk",
+       "primary"
+      ],
+      true,
+      false
+     ],
+     13,
+     [
+      "match",
+      [
+       "get",
+       "class"
+      ],
+      [
+       "motorway",
+       "trunk",
+       "primary",
+       "secondary"
+      ],
+      true,
+      false
+     ]
+    ]
+   ],
+   "layout": {
+    "symbol-placement": "line",
+    "symbol-spacing": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     7,
+     220,
+     12,
+     600,
+     16,
+     900
+    ],
+    "text-field": [
+     "case",
+     [
+      "==",
+      [
+       "slice",
+       [
+        "get",
+        "ref"
+       ],
+       0,
+       2
+      ],
+      "I "
+     ],
+     [
+      "slice",
+      [
+       "get",
+       "ref"
+      ],
+      2
+     ],
+     [
+      "get",
+      "ref"
+     ]
+    ],
+    "text-font": [
+     "Roboto Condensed Bold"
+    ],
+    "text-size": 9,
+    "text-letter-spacing": 0.02,
+    "text-rotation-alignment": "viewport",
+    "text-pitch-alignment": "viewport",
+    "icon-rotation-alignment": "viewport",
+    "text-padding": 10,
+    "icon-image": "shield",
+    "icon-text-fit": "both",
+    "icon-text-fit-padding": [
+     0.5,
+     2.5,
+     0,
+     2.5
+    ]
+   },
+   "paint": {
+    "text-color": "#1F1D18"
    }
   },
   {

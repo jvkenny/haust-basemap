@@ -49,7 +49,7 @@ const THEMES = {
     path: mix(B.road_casing, B.land, 0.3), rail: mix(S.lichen, B.land, 0.25), transit: S.silfra,
     boundary: B.boundary, label: B.label, labelMuted: S.lichen, labelHood: S.basalt, labelWater: B.label_water,
     labelPark: S.deep_moss, labelRoad: mix(S.basalt, S.lichen, 0.4), halo: B.halo, haloW: 1.4,
-    shieldI: S.silfra,
+    shieldI: S.silfra, shieldIBand: S.heath,
     hill: { shadow: S.silfra, highlight: WHITE, accent: S.basalt, exag: 0.18 },
     density: 1,
   },
@@ -72,7 +72,7 @@ const THEMES = {
     labelWater: S.silfra, labelTransit: S.silfra,
     labelPark: mix(S.silfra, S.deep_moss, 0.4), labelRoad: mix(S.hengill, S.silfra, 0.5), halo: S.frost, haloW: 1.2,
     shieldStroke: mix(S.mist, S.overcast, 0.7), shieldText: S.hengill, shieldI: mix(S.mist, S.overcast, 0.5),
-    shieldIText: S.silfra,
+    shieldIText: S.silfra, shieldIBand: mix(S.mist, S.overcast, 0.95),
     hill: null, density: 0.5,
   },
   atlas: {
@@ -114,7 +114,7 @@ const THEMES = {
     boundary: S.hengill, label: D.text, labelMuted: D.muted, labelHood: D.muted, labelWater: S.meltwater,
     labelTransit: S.storm,
     labelPark: D.categorical[3], labelRoad: D.muted, halo: D.background, haloW: 1.9,
-    shieldFill: D.surface, shieldI: S.silfra, shieldIText: D.text,
+    shieldFill: D.surface, shieldI: S.silfra, shieldIText: D.text, shieldIBand: S.heath,
     hill: { shadow: BLACK, highlight: S.silfra, accent: BLACK, exag: 0.15 },
     density: 0.9,
   },
@@ -123,7 +123,8 @@ const withDefaults = t => ({
   labelTransit: t.transit, shieldStroke: t.labelMuted, shieldText: t.label,
   shieldFill: mix(t.halo, t.land, 0.3), shieldIText: t.halo, shoreColor: t.waterLine,
   buildingLineZoom: 15, hoodScale: 1, hoodTrack: 0.12,
-  iconTransit: t.labelTransit || t.transit, iconPlace: t.labelMuted, iconGlyph: t.halo, ...t });
+  iconTransit: t.labelTransit || t.transit, iconPlace: t.labelMuted, iconGlyph: t.halo,
+  shieldIBand: t.shieldI, ...t });
 
 // ---- expression helpers ----------------------------------------------------
 const get = k => ['get', k];
@@ -356,17 +357,29 @@ function layers(t) {
   roadName('primary', ['trunk', 'primary'], dense < 0.7 ? 13 : 12, zoomC([[12, 11], [18, 15]]));
   roadName('motorway', ['motorway'], 12, zoomC([[12, 11], [18, 15]]));
   const REF = ['case', ['==', ['slice', get('ref'), 0, 2], 'I '], ['slice', get('ref'), 2], get('ref')];
-  text('label-shield', 'transportation_name', { minzoom: 7,
-    filter: ['all', ['has', 'ref'], ['<=', get('ref_length'), 6],
-      ['step', ['zoom'], ['==', get('class'), 'motorway'], 10, isIn('class', ['motorway', 'trunk', 'primary']),
-        13, isIn('class', ['motorway', 'trunk', 'primary', 'secondary'])]],
-    layout: { 'symbol-placement': 'line', 'symbol-spacing': zoomC([[7, 220], [12, 600], [16, 900]]),
-      'text-field': REF, 'text-font': F.sansB, 'text-size': 10.5, 'text-letter-spacing': 0.03,
-      'text-rotation-alignment': 'viewport', 'text-pitch-alignment': 'viewport',
-      'icon-image': ['match', get('network'), 'us-interstate', 'shield-i', 'us-state', 'shield-s', 'shield'],
-      'icon-text-fit': 'both', 'icon-text-fit-padding': [2, 4.5, 1.5, 4.5],
-      'icon-rotation-alignment': 'viewport', 'text-padding': 12 },
-    paint: { 'text-color': ['match', get('network'), 'us-interstate', t.shieldIText, t.shieldText] } });
+  // Route markers. Refs of up to three characters sit on a fixed-size marker shaped like the sign
+  // (Interstate shield, US shield, state circle, plate); longer refs get the plate stretched to fit.
+  const REFLEN = ['length', REF];
+  const shieldFilter = len => ['all', ['has', 'ref'], len,
+    ['step', ['zoom'], ['==', get('class'), 'motorway'], 10, isIn('class', ['motorway', 'trunk', 'primary']),
+      13, isIn('class', ['motorway', 'trunk', 'primary', 'secondary'])]];
+  const shieldLayout = { 'symbol-placement': 'line', 'symbol-spacing': zoomC([[7, 220], [12, 600], [16, 900]]),
+    'text-field': REF, 'text-font': F.sansB, 'text-size': 9, 'text-letter-spacing': 0.02,
+    'text-rotation-alignment': 'viewport', 'text-pitch-alignment': 'viewport',
+    'icon-rotation-alignment': 'viewport', 'text-padding': 10 };
+  const shieldPaint = { 'text-color': ['match', get('network'), 'us-interstate', t.shieldIText, t.shieldText] };
+  text('label-shield', 'transportation_name', { minzoom: 7, filter: shieldFilter(['<=', REFLEN, 3]),
+    layout: { ...shieldLayout,
+      'icon-image': ['concat',
+        ['match', get('network'), 'us-interstate', 'shield-i', 'us-highway', 'shield-us', 'us-state', 'shield-s', 'shield'],
+        ['case', ['>=', REFLEN, 3], '-3', '-2']],
+      // the number sits in the field below the Interstate crown, and in the belly of the US shield
+      'text-offset': ['match', get('network'), 'us-interstate', ['literal', [0, 0.12]], ['literal', [0, 0.02]]] },
+    paint: shieldPaint });
+  text('label-shield-long', 'transportation_name', { minzoom: 7,
+    filter: shieldFilter(['all', ['>', REFLEN, 3], ['<=', REFLEN, 6]]),
+    layout: { ...shieldLayout, 'icon-image': 'shield', 'icon-text-fit': 'both', 'icon-text-fit-padding': [0.5, 2.5, 0, 2.5] },
+    paint: { 'text-color': t.shieldText } });
 
   // stations, airports, landmarks
   // Point features carry a pictograph badge: square = railway station, round = rapid transit.
@@ -511,7 +524,7 @@ fs.writeFileSync(path.join(HERE, 'catalog.json'), JSON.stringify({
     'haust-below-roads': 'Insert area overlays (choropleths, washes, rasters) here: above land, water and buildings, below roads and labels.',
     'haust-below-labels': 'Insert line and point overlays here: above roads, below every label.',
   },
-  sprites: ['shield', 'shield-i', 'shield-s', 'dot', 'rail', 'metro', 'ferry', 'airport', 'stadium', 'hospital', 'school', 'museum'],
+  sprites: ['shield', 'shield-2', 'shield-3', 'shield-i-2', 'shield-i-3', 'shield-us-2', 'shield-us-3', 'shield-s-2', 'shield-s-3', 'dot', 'rail', 'metro', 'ferry', 'airport', 'stadium', 'hospital', 'school', 'museum'],
   fonts: Object.values(F).flat(),
 }, null, 1));
 console.log('styles ok — run `node build/sprites.mjs` if theme colors changed');

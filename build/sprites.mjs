@@ -30,19 +30,32 @@ const ICONS = {
   stadium: ['stadium', 'square', 'iconPlace'], hospital: ['hospital', 'square', 'iconPlace'],
   school: ['school', 'square', 'iconPlace'], museum: ['museum', 'square', 'iconPlace'],
 };
-const CELL = 20, ICON = 19;   // shields are 20px; icons are a 17px badge inside a 1px ring
+const CELL = 20, ICON = 19;   // sheet row is 20px; icons are a 17px badge inside a 1px ring
+const SH = 16;                // route markers are 16px tall; 16px wide for 1-2 characters, 21px for 3
+
+// Route markers, drawn like the signs: Interstate shield with its crown band, US-route shield,
+// state-route circle, and a plain plate for everything else. w = width, on a 16px-tall cell.
+const MARKERS = {
+  i: (w, t) => { const m = w / 2, d = `M1.6 .5H${w - 1.6}Q${w - .5} .5 ${w - .5} 1.6V7C${w - .5} 11 ${m + 2.6} 14 ${m} 15.6C${m - 2.6} 14 .5 11 .5 7V1.6Q.5 .5 1.6 .5Z`;
+    return `<clipPath id="ci${w}"><path d="${d}"/></clipPath><path d="${d}" fill="${t.shieldI}"/>
+      <rect width="${w}" height="3.4" fill="${t.shieldIBand}" clip-path="url(#ci${w})"/>`; },
+  us: (w, t) => { const m = w / 2;
+    return `<path d="M1 2.6Q${w * .2} 3 ${w * .27} .8Q${m} 2.3 ${w * .73} .8Q${w * .8} 3 ${w - 1} 2.6C${w + .3} 7.5 ${w - 2} 12 ${m} 15.4C2 12 -.3 7.5 1 2.6Z"
+      fill="${t.shieldFill}" stroke="${t.shieldStroke}" stroke-linejoin="round"/>`; },
+  s: (w, t) => `<ellipse cx="${w / 2}" cy="8" rx="${w / 2 - .5}" ry="7.5" fill="${t.shieldFill}" stroke="${t.shieldStroke}"/>`,
+  plate: (w, t) => `<rect x=".5" y="1.5" width="${w - 1}" height="13" rx="2.5" fill="${t.shieldFill}" stroke="${t.shieldStroke}"/>`,
+};
 
 function sheet(t) {
   const items = {}; let x = 0; const parts = [];
-  const shield = (name, r, fill, stroke, pad) => {
-    parts.push(`<rect x="${x + 0.5}" y="0.5" width="19" height="19" rx="${r}" fill="${fill}" stroke="${stroke}"/>`);
-    items[name] = { x, y: 0, width: CELL, height: CELL, stretchX: [[pad, CELL - pad]], stretchY: [[pad, CELL - pad]],
-      content: [4, 3, 16, 17] };
-    x += CELL;
+  const put = (name, w, svg, extra = {}) => {
+    parts.push(`<g transform="translate(${x},0)">${svg}</g>`);
+    items[name] = { x, y: 0, width: w, height: SH, ...extra }; x += w;
   };
-  shield('shield', 3.5, t.shieldFill, t.shieldStroke, 6);        // US and other routes
-  shield('shield-i', 4.5, t.shieldI, t.shieldI, 7);              // Interstates: solid
-  shield('shield-s', 9.5, t.shieldFill, t.shieldStroke, 9.5);    // state routes: pill
+  // long refs (4-6 characters): the plate, stretched to the text
+  put('shield', SH, MARKERS.plate(SH, t), { stretchX: [[5, 11]], stretchY: [[6, 10]], content: [3, 3, 13, 13] });
+  for (const [k, id] of [['plate', 'shield'], ['i', 'shield-i'], ['us', 'shield-us'], ['s', 'shield-s']])
+    for (const [n, w] of [[2, 16], [3, 21]]) put(`${id}-${n}`, w, MARKERS[k](w, t));
   parts.push(`<circle cx="${x + 6}" cy="6" r="4.25" fill="${t.label}" stroke="${t.halo}" stroke-width="1.5"/>`);
   items.dot = { x, y: 0, width: 12, height: 12 }; x += 12;
   for (const [name, [glyph, shape, token]] of Object.entries(ICONS)) {
