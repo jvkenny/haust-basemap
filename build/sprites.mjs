@@ -4,8 +4,8 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const THEMES = ['topographic', 'canvas', 'atlas', 'dark', 'roman'];
-const FILE = { roman: 'roman' };   // every other theme is haust-<slug>.json
+const THEMES = ['topographic', 'canvas', 'atlas', 'dark', 'cosmos'];
+const FILE = { cosmos: 'cosmos' };   // every other theme is haust-<slug>.json
 
 // Glyphs: white-on-badge pictographs, 15x15 grid. `g` = glyph color, `b` = badge color (for knock-outs).
 const GLYPHS = {
@@ -66,7 +66,7 @@ function sheet(t) {
       <g transform="translate(2,2)">${GLYPHS[glyph](g, b)}</g></g>`);
     items[name] = { x, y: 0, width: ICON, height: ICON }; x += ICON;
   }
-  // Star-field grain (Roman): a seamless 256px tile of drawn dots, used as a fill pattern on water.
+  // Star-field grain (Cosmos): a seamless 256px tile of drawn dots, used as a fill pattern on water.
   // Procedural, seeded, and ours: no telescope imagery is embedded.
   let h = CELL;
   if (t.starfield) {

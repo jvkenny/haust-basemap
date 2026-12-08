@@ -66,12 +66,12 @@
     "halo": "#16191C"
    }
   },
-  "roman": {
-   "name": "Roman",
-   "url": "{base}/styles/roman.json",
-   "use": "Opt-in alternative to Haust, not a default. Deep-space ground for a map with one glowing subject: night lights, flights, signals, anything luminous. Overlay colors come from styles/roman-palette.json, not the Haust palette.",
-   "family": "roman",
-   "palette": "styles/roman-palette.json",
+  "cosmos": {
+   "name": "Cosmos",
+   "url": "{base}/styles/cosmos.json",
+   "use": "Opt-in alternative to Haust, not a default. Deep-space ground for a map with one glowing subject: night lights, flights, signals, anything luminous. Overlay colors come from styles/cosmos-palette.json, not the Haust palette.",
+   "family": "cosmos",
+   "palette": "styles/cosmos-palette.json",
    "scheme": "dark",
    "hillshade": true,
    "colors": {

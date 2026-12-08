@@ -1,7 +1,7 @@
-// Haust basemap series: one tileset (OpenMapTiles schema), four Haust styles and one alternative, Roman.
-//   node styles/build.mjs            -> styles/haust-{topographic,canvas,atlas,dark}.json, styles/roman.json
+// Haust basemap series: one tileset (OpenMapTiles schema), four Haust styles and one alternative, Cosmos.
+//   node styles/build.mjs            -> styles/haust-{topographic,canvas,atlas,dark}.json, styles/cosmos.json
 //   node build/sprites.mjs           -> sprites/ (shields, dot, point icons) from the tokens in those files
-// Every color is a swatch (Haust: styles/palette.json, Roman: styles/roman-palette.json) or a stated mix of two.
+// Every color is a swatch (Haust: styles/palette.json, Cosmos: styles/cosmos-palette.json) or a stated mix of two.
 // Edit this file, never the generated JSON.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,8 +11,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P = JSON.parse(fs.readFileSync(path.join(HERE, 'palette.json'), 'utf8'));
 const S = Object.fromEntries(Object.entries(P.swatches).map(([k, v]) => [k, v.hex]));
 const B = P.basemap, A = P.atlas, D = P.dark_mode;
-// Roman: the opt-in alternative, sampled from the Roman Space Telescope first images. Haust stays the default.
-const RP = JSON.parse(fs.readFileSync(path.join(HERE, 'roman-palette.json'), 'utf8'));
+// Cosmos: the opt-in alternative, sampled from the Roman Space Telescope first images. Haust stays the default.
+const RP = JSON.parse(fs.readFileSync(path.join(HERE, 'cosmos-palette.json'), 'utf8'));
 const R = Object.fromEntries(Object.entries(RP.swatches).map(([k, v]) => [k, v.hex]));
 const WHITE = '#FFFFFF', BLACK = '#000000';
 
@@ -121,10 +121,10 @@ const THEMES = {
     hill: { shadow: BLACK, highlight: S.silfra, accent: BLACK, exag: 0.15 },
     density: 0.9,
   },
-  roman: {
+  cosmos: {
     // Deep space: near-black land, navy water, and nothing brighter than a road label until data arrives.
-    // The ground stays under L20 so one saturated subject (Roman Gold, by default) carries the map.
-    name: 'Roman', file: 'roman', palette: `${RP.name} v${RP.version}`,
+    // The ground stays under L20 so one saturated subject (Cosmos Gold, by default) carries the map.
+    name: 'Cosmos', file: 'cosmos', palette: `${RP.name} v${RP.version}`,
     land: R.deep_field, water: R.intracluster, waterLine: mix(R.intracluster, R.veil, 0.45), shore: 0,
     park: mix(R.deep_field, R.teal, 0.1), wood: mix(R.deep_field, R.teal, 0.14), farmland: R.deep_field,
     wetland: mix(R.intracluster, R.teal, 0.12), sand: mix(R.deep_field, R.sodium, 0.07),
@@ -143,7 +143,7 @@ const THEMES = {
     shieldFill: R.dusk, shieldI: R.veil, shieldIText: R.starlight, shieldIBand: R.carina_red,
     hill: { shadow: BLACK, highlight: R.veil, accent: BLACK, exag: 0.12 },
     // Fine star-field grain on open water only: land is where the data goes. Hide the layer when the
-    // subject is itself points of light: map.setLayoutProperty('roman-starfield', 'visibility', 'none').
+    // subject is itself points of light: map.setLayoutProperty('cosmos-starfield', 'visibility', 'none').
     starfield: { faint: R.cluster_grey, bright: R.starlight, warm: R.sodium, cool: R.blue_white },
     density: 0.85,
   },
@@ -243,7 +243,7 @@ function layers(t) {
       'line-width': zoomW([[6, 0.4], [10, t.shore ? 0.8 : 1.2], [13, 2], [16, 5], [20, 18]]) } });
   add('water', 'fill', 'water', { filter: ['!', BRUNNEL.tunnel], paint: { 'fill-color': t.water } });
   // Shoreline fades out before the zooms where split water polygons would show their seams.
-  if (t.starfield) add('roman-starfield', 'fill', 'water', { filter: ['!', BRUNNEL.tunnel],
+  if (t.starfield) add('cosmos-starfield', 'fill', 'water', { filter: ['!', BRUNNEL.tunnel],
     paint: { 'fill-pattern': 'starfield', 'fill-opacity': zoomC([[3, 0.9], [10, 0.75], [14, 0.5]]) } });
   if (t.shore) add('water-shore', 'line', 'water', { minzoom: 4, maxzoom: 13.5, filter: ['!', BRUNNEL.tunnel],
     paint: { 'line-color': t.shoreColor, 'line-opacity': zoomC([[4, 0.6], [11, 0.5], [13.5, 0]]),
@@ -541,7 +541,7 @@ const USE = {
   canvas: 'Quiet neutral ground. Use under thematic overlays: choropleths, dot maps, heat maps, routes.',
   atlas: 'Printed historical-atlas look. Use for narrative and historical maps with a few routes or points on top.',
   dark: 'Dark ground. Use for dashboards, live desks and anything shown on a dark page.',
-  roman: 'Opt-in alternative to Haust, not a default. Deep-space ground for a map with one glowing subject: night lights, flights, signals, anything luminous. Overlay colors come from styles/roman-palette.json, not the Haust palette.',
+  cosmos: 'Opt-in alternative to Haust, not a default. Deep-space ground for a map with one glowing subject: night lights, flights, signals, anything luminous. Overlay colors come from styles/cosmos-palette.json, not the Haust palette.',
 };
 fs.writeFileSync(path.join(HERE, 'catalog.json'), JSON.stringify({
   name: 'Haust Basemaps', schema: 'OpenMapTiles', tiles: TILES, area: '{area}',
@@ -550,8 +550,8 @@ fs.writeFileSync(path.join(HERE, 'catalog.json'), JSON.stringify({
   styles: Object.fromEntries(Object.entries(THEMES).map(([slug, raw]) => {
     const t = withDefaults(raw);
     return [slug, { name: t.name, url: `${ASSETS}/styles/${fileOf(slug)}.json`, use: USE[slug],
-      family: slug === 'roman' ? 'roman' : 'haust', palette: slug === 'roman' ? 'styles/roman-palette.json' : 'styles/palette.json',
-      scheme: slug === 'dark' || slug === 'roman' ? 'dark' : 'light', hillshade: !!t.hill,
+      family: slug === 'cosmos' ? 'cosmos' : 'haust', palette: slug === 'cosmos' ? 'styles/cosmos-palette.json' : 'styles/palette.json',
+      scheme: slug === 'dark' || slug === 'cosmos' ? 'dark' : 'light', hillshade: !!t.hill,
       colors: { land: t.land, water: t.water, label: t.label, halo: t.halo } }];
   })),
   anchors: {

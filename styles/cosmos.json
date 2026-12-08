@@ -1,9 +1,9 @@
 {
  "version": 8,
- "name": "Roman",
+ "name": "Cosmos",
  "metadata": {
-  "haust:theme": "roman",
-  "haust:palette": "Roman v1.0",
+  "haust:theme": "cosmos",
+  "haust:palette": "Cosmos v1.0",
   "haust:tokens": {
    "labelTransit": "#949CB5",
    "shieldStroke": "#A097A3",
@@ -18,9 +18,9 @@
    "iconPlace": "#A097A3",
    "iconGlyph": "#0B060C",
    "shieldIBand": "#8A3A2E",
-   "name": "Roman",
-   "file": "roman",
-   "palette": "Roman v1.0",
+   "name": "Cosmos",
+   "file": "cosmos",
+   "palette": "Cosmos v1.0",
    "land": "#120C13",
    "water": "#1A2036",
    "waterLine": "#38405C",
@@ -81,7 +81,7 @@
  ],
  "zoom": 11,
  "glyphs": "{base}/fonts/{fontstack}/{range}.pbf",
- "sprite": "{base}/sprites/roman",
+ "sprite": "{base}/sprites/cosmos",
  "sources": {
   "osm": {
    "type": "vector",
@@ -808,7 +808,7 @@
    }
   },
   {
-   "id": "roman-starfield",
+   "id": "cosmos-starfield",
    "type": "fill",
    "source": "osm",
    "source-layer": "water",
