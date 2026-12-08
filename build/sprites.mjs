@@ -75,7 +75,8 @@ function sheet(t) {
     const stars = [];
     for (let i = 0; i < 150; i++) {
       const u = rnd(), big = u > 0.965, mid = u > 0.8;
-      const c = big ? (rnd() > 0.5 ? sf.warm : sf.cool) : mid ? sf.bright : sf.faint;
+      const tint = [sf.warm, sf.cool, sf.rose || sf.warm, sf.ember || sf.warm, sf.cool, sf.warm];
+      const c = big ? tint[Math.floor(rnd() * tint.length)] : mid ? (rnd() > 0.7 ? tint[Math.floor(rnd() * tint.length)] : sf.bright) : sf.faint;
       const r = big ? 0.75 : mid ? 0.5 : 0.36, o = big ? 0.6 : mid ? 0.4 : 0.26 + rnd() * 0.14;
       // keep every dot whole inside the tile so the pattern has no seam
       stars.push(`<circle cx="${(2 + rnd() * (N - 4)).toFixed(1)}" cy="${(2 + rnd() * (N - 4)).toFixed(1)}" r="${r}" fill="${c}" fill-opacity="${o.toFixed(2)}"/>`);

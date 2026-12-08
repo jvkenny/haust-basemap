@@ -1,7 +1,7 @@
 {
   "name": "Cosmos",
   "slug": "cosmos",
-  "version": "1.0",
+  "version": "1.1",
   "status": "Alternative to Haust. Haust stays the default; Cosmos is opt-in per map.",
   "meaning": "Named for the Nancy Grace Roman Space Telescope. Sampled from the first images NASA released on 2026-12-07: most of every frame is near-black space with a faint plum cast, and the color is in small glows of gold, ember, rose and blue-white.",
   "sources": [
@@ -39,6 +39,10 @@
     "trapezium": {"hex": "#707996", "name": "Trapezium", "from": "image", "note": "blue mass at the heart of Orion."},
     "reflection": {"hex": "#949CB5", "name": "Reflection", "from": "image", "note": "pale reflection blue in Carina. Water labels."},
     "blue_white": {"hex": "#A9C4F2", "name": "Blue-White", "from": "lifted", "note": "Reflection (#949CB5 raw), chroma raised. The second hero."},
+    "carina_violet": {"hex": "#68568D", "name": "Carina Violet", "from": "image", "note": "top-chroma violet in Carina (the Large Magellanic Cloud's is #705F9B). Added in 1.1."},
+    "orion_blue": {"hex": "#475983", "name": "Orion Blue", "from": "image", "note": "top-chroma blue in Orion. Deep blue fills and lines. Added in 1.1."},
+    "ice": {"hex": "#7A97AC", "name": "Ice", "from": "image", "note": "top-chroma cyan in Orion. Cool labels and lines. Added in 1.1."},
+    "dust_olive": {"hex": "#807D5E", "name": "Dust Olive", "from": "image", "note": "top-chroma green in Carina: the only green the images hold. Parks and woods. Added in 1.1."},
     "teal": {"hex": "#2E8B7A", "name": "Teal", "from": "derived", "note": "the images hold almost no green or cyan (under 4% of any frame). Built as the sixth category: the only cool-green that stays apart from Rose for protanopes."}
   },
   "roles": {
@@ -50,25 +54,26 @@
     "note": "On Void and Deep Field only. Every pair holds ΔE2000 >= 10 under normal, protan, deutan and tritan vision, and every color is >= 4:1 on Void. Use the order. Past 6, label directly or vary shape."
   },
   "sequential": {
-    "glow": {"stops": ["#2E1710", "#5E2C17", "#9C4F20", "#CC8636", "#E8BC6A", "#FBEBC6"], "use": "the default: light, intensity, counts. More is brighter, as in the images."},
+    "carina": {"stops": ["#221A3D", "#473C7C", "#8A4F7C", "#C7664A", "#E3B15A", "#FBEBC6"], "use": "the default: light, intensity, counts. Runs through the image hues in the order the nebulae do: violet, rose, ember, gold, pale. Every step is also a lightness step (>= 12) and stays >= 10 dE apart under protan, deutan and tritan vision. Added in 1.1."},
+    "glow": {"stops": ["#2E1710", "#5E2C17", "#9C4F20", "#CC8636", "#E8BC6A", "#FBEBC6"], "use": "single-hue alternative to carina: ember to gold. Use when hue must not vary."},
     "veil": {"stops": ["#161C33", "#2A3558", "#47598A", "#7189BD", "#A9C4F2", "#E4EEFF"], "use": "cold quantities, water, depth"},
-    "rose": {"stops": ["#27121B", "#4B2334", "#7F4F60", "#B56C86", "#DE9BB1", "#F8DDE6"], "use": "risk, severity"},
+    "rose": {"stops": ["#210F17", "#55273A", "#7F4F60", "#B56C86", "#DE9BB1", "#F8DDE6"], "use": "risk, severity"},
     "note": "Ramps run dark to light because the ground is dark: the lowest class sinks into the map and the highest glows."
   },
   "diverging": {
     "nebula": {"stops": ["#E4EEFF", "#7189BD", "#2A3558", "#1F1920", "#5E2C17", "#CC8636", "#FBEBC6"], "use": "blue-white / gold around a dark middle. On a dark ground the midpoint is the darkest stop."}
   },
   "basemap": {
-    "land": "#120C13", "water": "#1A2036", "water_line": "#47598A", "park": "#161A1C", "woodland": "#151D1D",
+    "land": "#120C13", "water": "#1A2036", "water_line": "#47598A", "park": "#1D1B1A", "woodland": "#211F1D",
     "building": "#1F1920", "road_major": "#433E46", "road_casing": "#0B060C", "boundary": "#696160",
     "label": "#DAD6DE", "label_muted": "#A097A3", "label_water": "#949CB5", "halo": "#0B060C"
   },
   "atlas": {
     "paper": "#0B060C", "neatline": "#433E46", "neatline_hairline": "#E3B15A",
     "land": "#171119", "water": "#1A2036", "water_line": "#38466F",
-    "graticule": "#2A3558", "graticule_label": "#8FA6D6",
-    "wash": "#5D678B", "wash_alt": "#5C3831",
-    "border": "#696160", "border_intl": "#A097A3",
+    "graticule": "#475983", "graticule_label": "#8FA6D6",
+    "wash": "#68568D", "wash_alt": "#5C3831",
+    "border": "#695374", "border_intl": "#A097A3",
     "label": "#DAD6DE", "label_region": "#B9B2BE", "label_water": "#949CB5",
     "routes": ["#E3B15A", "#A9C4F2", "#C4602A", "#2E8B7A"],
     "route_dashes": ["solid", "dash", "dot"],
