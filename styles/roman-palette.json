@@ -1,0 +1,84 @@
+{
+  "name": "Roman",
+  "slug": "roman",
+  "version": "1.0",
+  "status": "Alternative to Haust. Haust stays the default; Roman is opt-in per map.",
+  "meaning": "Named for the Nancy Grace Roman Space Telescope. Sampled from the first images NASA released on 2026-12-07: most of every frame is near-black space with a faint plum cast, and the color is in small glows of gold, ember, rose and blue-white.",
+  "sources": [
+    {"image": "Abell 3128 galaxy cluster", "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/", "gives": "the void: near-black field, plum-black shadows, the deep navy between galaxies"},
+    {"image": "Carina Nebula Complex", "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex", "gives": "gold, ember red, blue veil, pale reflection blue, starlight"},
+    {"image": "Milky Way core", "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/", "gives": "ember orange, bulge brown, dust lanes"},
+    {"image": "Orion Nebula", "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth", "gives": "rose, violet, trapezium blue"},
+    {"image": "Large Magellanic Cloud core; Fornax A", "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/", "gives": "neutral star-field greys"}
+  ],
+  "credit": "Color reference: first images from NASA's Nancy Grace Roman Space Telescope, released 2026-12-07. Image credit NASA, STScI, Caltech/IPAC. The images are a color reference only; none is reproduced in the palette, the styles or the maps.",
+  "method": "Same method as Haust. Lab k-means over each 1024 px release frame for the masses, then hue-band sampling of the top-chroma pixels for the accents. from: 'image' = pixel median, unchanged; 'lifted' = the sampled hue with lightness/chroma raised so it works as a mark on a near-black ground (raw value in the note); 'derived' = built for a role the images have no pixel for.",
+  "swatches": {
+    "void": {"hex": "#0B060C", "name": "Void", "from": "image", "note": "Abell 3128: 56% of the frame. Page and plate ground."},
+    "deep_field": {"hex": "#120C13", "name": "Deep Field", "from": "image", "note": "Abell 3128 second mass. Land."},
+    "dusk": {"hex": "#1F1920", "name": "Dusk", "from": "image", "note": "Abell 3128 third mass. Panels, cards, buildings."},
+    "intracluster": {"hex": "#1A2036", "name": "Intracluster", "from": "image", "note": "the navy between the galaxies of Abell 3128. Water."},
+    "dust_lane": {"hex": "#322122", "name": "Dust Lane", "from": "image", "note": "dark dust in Carina. Warm dark fills."},
+    "nebula_shadow": {"hex": "#433E46", "name": "Nebula Shadow", "from": "image", "note": "Carina mid-dark mass. Road fills, rules."},
+    "bok": {"hex": "#5C3831", "name": "Bok", "from": "image", "note": "red-brown globules in Carina. Warm wash."},
+    "haze": {"hex": "#696160", "name": "Haze", "from": "image", "note": "the largest Carina mass. Linework, borders. 3.2:1 on Deep Field: marks only, not text."},
+    "cluster_grey": {"hex": "#A097A3", "name": "Cluster Grey", "from": "image", "note": "faint galaxies in Abell 3128. Muted text."},
+    "starlight": {"hex": "#DAD6DE", "name": "Starlight", "from": "image", "note": "brightest 0.5% of Carina. Text."},
+    "star_white": {"hex": "#F4F1F6", "name": "Star White", "from": "derived", "note": "Starlight lifted to L96. The top of the glow ramps, never a fill."},
+    "bulge": {"hex": "#824929", "name": "Bulge", "from": "image", "note": "the Milky Way core, 11% of that frame."},
+    "ember": {"hex": "#9C4F20", "name": "Ember", "from": "image", "note": "top-chroma orange of the Milky Way core."},
+    "ember_glow": {"hex": "#C4602A", "name": "Ember Glow", "from": "lifted", "note": "Ember (#9C4F20 raw) raised to 4.8:1 on Void."},
+    "carina_red": {"hex": "#8A3A2E", "name": "Carina Red", "from": "image", "note": "top-chroma red in Carina. Alerts."},
+    "sodium": {"hex": "#BB9252", "name": "Sodium", "from": "image", "note": "top-chroma gold in Carina (Orion's is #C28E4B)."},
+    "gold": {"hex": "#E3B15A", "name": "Roman Gold", "from": "lifted", "note": "Sodium (#BB9252 raw) raised to L75. The hero: the one saturated subject."},
+    "orion_rose": {"hex": "#7F4F60", "name": "Orion Rose", "from": "image", "note": "top-chroma rose in Orion."},
+    "rose": {"hex": "#D9819C", "name": "Rose", "from": "lifted", "note": "Orion Rose (#7F4F60 raw) raised to L64."},
+    "orion_violet": {"hex": "#695374", "name": "Orion Violet", "from": "image", "note": "top-chroma violet in Orion."},
+    "violet": {"hex": "#8E78C4", "name": "Violet", "from": "lifted", "note": "Orion Violet (#695374 raw), chroma and lightness raised."},
+    "veil": {"hex": "#5D678B", "name": "Veil", "from": "image", "note": "the blue veil of Carina, 15% of that frame."},
+    "trapezium": {"hex": "#707996", "name": "Trapezium", "from": "image", "note": "blue mass at the heart of Orion."},
+    "reflection": {"hex": "#949CB5", "name": "Reflection", "from": "image", "note": "pale reflection blue in Carina. Water labels."},
+    "blue_white": {"hex": "#A9C4F2", "name": "Blue-White", "from": "lifted", "note": "Reflection (#949CB5 raw), chroma raised. The second hero."},
+    "teal": {"hex": "#2E8B7A", "name": "Teal", "from": "derived", "note": "the images hold almost no green or cyan (under 4% of any frame). Built as the sixth category: the only cool-green that stays apart from Rose for protanopes."}
+  },
+  "roles": {
+    "text": "starlight", "text_muted": "cluster_grey", "background": "void", "surface": "dusk", "rule": "nebula_shadow",
+    "accent": "gold", "accent_alt": "blue_white", "highlight": "star_white", "alert": "rose", "no_data": "haze"
+  },
+  "categorical": {
+    "core": ["gold", "blue_white", "rose", "ember_glow", "teal", "violet"],
+    "note": "On Void and Deep Field only. Every pair holds ΔE2000 >= 10 under normal, protan, deutan and tritan vision, and every color is >= 4:1 on Void. Use the order. Past 6, label directly or vary shape."
+  },
+  "sequential": {
+    "glow": {"stops": ["#2E1710", "#5E2C17", "#9C4F20", "#CC8636", "#E8BC6A", "#FBEBC6"], "use": "the default: light, intensity, counts. More is brighter, as in the images."},
+    "veil": {"stops": ["#161C33", "#2A3558", "#47598A", "#7189BD", "#A9C4F2", "#E4EEFF"], "use": "cold quantities, water, depth"},
+    "rose": {"stops": ["#27121B", "#4B2334", "#7F4F60", "#B56C86", "#DE9BB1", "#F8DDE6"], "use": "risk, severity"},
+    "note": "Ramps run dark to light because the ground is dark: the lowest class sinks into the map and the highest glows."
+  },
+  "diverging": {
+    "nebula": {"stops": ["#E4EEFF", "#7189BD", "#2A3558", "#1F1920", "#5E2C17", "#CC8636", "#FBEBC6"], "use": "blue-white / gold around a dark middle. On a dark ground the midpoint is the darkest stop."}
+  },
+  "basemap": {
+    "land": "#120C13", "water": "#1A2036", "water_line": "#47598A", "park": "#161A1C", "woodland": "#151D1D",
+    "building": "#1F1920", "road_major": "#433E46", "road_casing": "#0B060C", "boundary": "#696160",
+    "label": "#DAD6DE", "label_muted": "#A097A3", "label_water": "#949CB5", "halo": "#0B060C"
+  },
+  "atlas": {
+    "paper": "#0B060C", "neatline": "#433E46", "neatline_hairline": "#E3B15A",
+    "land": "#171119", "water": "#1A2036", "water_line": "#38466F",
+    "graticule": "#2A3558", "graticule_label": "#8FA6D6",
+    "wash": "#5D678B", "wash_alt": "#5C3831",
+    "border": "#696160", "border_intl": "#A097A3",
+    "label": "#DAD6DE", "label_region": "#B9B2BE", "label_water": "#949CB5",
+    "routes": ["#E3B15A", "#A9C4F2", "#C4602A", "#2E8B7A"],
+    "route_dashes": ["solid", "dash", "dot"],
+    "symbol_fort": "#A9C4F2", "symbol_village": "#E3B15A", "symbol_mission": "#DAD6DE",
+    "isotype": "#E3B15A", "textbox": "#1F1920", "textbox_rule": "#DAD6DE",
+    "flow": "#E3B15A", "flow_alt": "#C4602A", "circle": "#7189BD",
+    "branches": ["#E3B15A", "#A9C4F2", "#D9819C", "#C4602A", "#2E8B7A", "#8E78C4"],
+    "tag": "#5E2C17", "badge": "#1F1920", "event": "#DAD6DE",
+    "boundary": "#D9819C", "hatch": "#A097A3", "chart_panel": "#171119", "chart_grid": "#322B34",
+    "credit": "#A097A3",
+    "note": "The Roman plate is a dark plate: Void paper, land one step lighter, navy water. It has no neatline on the web and the same double neatline as Haust in print (Nebula Shadow band, gold hairline). One saturated subject per plate, normally Roman Gold; everything else stays under L45. Printing a dark plate lays down a lot of ink: proof on the target paper before a run."
+  }
+}

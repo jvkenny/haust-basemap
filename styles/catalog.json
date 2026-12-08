@@ -10,6 +10,8 @@
    "name": "Haust Topographic",
    "url": "{base}/styles/haust-topographic.json",
    "use": "General reference map. Use when the basemap itself is the content or no other choice is stated.",
+   "family": "haust",
+   "palette": "styles/palette.json",
    "scheme": "light",
    "hillshade": true,
    "colors": {
@@ -23,6 +25,8 @@
    "name": "Haust Canvas",
    "url": "{base}/styles/haust-canvas.json",
    "use": "Quiet neutral ground. Use under thematic overlays: choropleths, dot maps, heat maps, routes.",
+   "family": "haust",
+   "palette": "styles/palette.json",
    "scheme": "light",
    "hillshade": false,
    "colors": {
@@ -36,6 +40,8 @@
    "name": "Haust Atlas",
    "url": "{base}/styles/haust-atlas.json",
    "use": "Printed historical-atlas look. Use for narrative and historical maps with a few routes or points on top.",
+   "family": "haust",
+   "palette": "styles/palette.json",
    "scheme": "light",
    "hillshade": false,
    "colors": {
@@ -49,6 +55,8 @@
    "name": "Haust Dark",
    "url": "{base}/styles/haust-dark.json",
    "use": "Dark ground. Use for dashboards, live desks and anything shown on a dark page.",
+   "family": "haust",
+   "palette": "styles/palette.json",
    "scheme": "dark",
    "hillshade": true,
    "colors": {
@@ -56,6 +64,21 @@
     "water": "#1E3236",
     "label": "#E8EDF2",
     "halo": "#16191C"
+   }
+  },
+  "roman": {
+   "name": "Roman",
+   "url": "{base}/styles/roman.json",
+   "use": "Opt-in alternative to Haust, not a default. Deep-space ground for a map with one glowing subject: night lights, flights, signals, anything luminous. Overlay colors come from styles/roman-palette.json, not the Haust palette.",
+   "family": "roman",
+   "palette": "styles/roman-palette.json",
+   "scheme": "dark",
+   "hillshade": true,
+   "colors": {
+    "land": "#120C13",
+    "water": "#1A2036",
+    "label": "#DAD6DE",
+    "halo": "#0B060C"
    }
   }
  },
