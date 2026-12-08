@@ -26,8 +26,8 @@
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@4.3.0/dist/pmtiles.js"></script>
 <script>
-const STYLES = { topographic: 'Topographic', canvas: 'Canvas', atlas: 'Atlas', dark: 'Dark', roman: 'Roman' };
-const FILE = { roman: 'roman' };   // every other style is haust-<slug>.json
+const STYLES = { topographic: 'Topographic', canvas: 'Canvas', atlas: 'Atlas', dark: 'Dark', cosmos: 'Cosmos' };
+const FILE = { cosmos: 'cosmos' };   // every other style is haust-<slug>.json
 const base = location.origin;
 maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
 const load = slug => fetch(`${base}/styles/${FILE[slug] || 'haust-' + slug}.json`, { cache: 'no-store' })

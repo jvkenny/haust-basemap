@@ -1,8 +1,8 @@
 {
-  "name": "Roman",
-  "slug": "roman",
+  "name": "Cosmos",
+  "slug": "cosmos",
   "version": "1.0",
-  "status": "Alternative to Haust. Haust stays the default; Roman is opt-in per map.",
+  "status": "Alternative to Haust. Haust stays the default; Cosmos is opt-in per map.",
   "meaning": "Named for the Nancy Grace Roman Space Telescope. Sampled from the first images NASA released on 2026-12-07: most of every frame is near-black space with a faint plum cast, and the color is in small glows of gold, ember, rose and blue-white.",
   "sources": [
     {"image": "Abell 3128 galaxy cluster", "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/", "gives": "the void: near-black field, plum-black shadows, the deep navy between galaxies"},
@@ -30,7 +30,7 @@
     "ember_glow": {"hex": "#C4602A", "name": "Ember Glow", "from": "lifted", "note": "Ember (#9C4F20 raw) raised to 4.8:1 on Void."},
     "carina_red": {"hex": "#8A3A2E", "name": "Carina Red", "from": "image", "note": "top-chroma red in Carina. Alerts."},
     "sodium": {"hex": "#BB9252", "name": "Sodium", "from": "image", "note": "top-chroma gold in Carina (Orion's is #C28E4B)."},
-    "gold": {"hex": "#E3B15A", "name": "Roman Gold", "from": "lifted", "note": "Sodium (#BB9252 raw) raised to L75. The hero: the one saturated subject."},
+    "gold": {"hex": "#E3B15A", "name": "Cosmos Gold", "from": "lifted", "note": "Sodium (#BB9252 raw) raised to L75. The hero: the one saturated subject."},
     "orion_rose": {"hex": "#7F4F60", "name": "Orion Rose", "from": "image", "note": "top-chroma rose in Orion."},
     "rose": {"hex": "#D9819C", "name": "Rose", "from": "lifted", "note": "Orion Rose (#7F4F60 raw) raised to L64."},
     "orion_violet": {"hex": "#695374", "name": "Orion Violet", "from": "image", "note": "top-chroma violet in Orion."},
@@ -79,6 +79,6 @@
     "tag": "#5E2C17", "badge": "#1F1920", "event": "#DAD6DE",
     "boundary": "#D9819C", "hatch": "#A097A3", "chart_panel": "#171119", "chart_grid": "#322B34",
     "credit": "#A097A3",
-    "note": "The Roman plate is a dark plate: Void paper, land one step lighter, navy water. It has no neatline on the web and the same double neatline as Haust in print (Nebula Shadow band, gold hairline). One saturated subject per plate, normally Roman Gold; everything else stays under L45. Printing a dark plate lays down a lot of ink: proof on the target paper before a run."
+    "note": "The Cosmos plate is a dark plate: Void paper, land one step lighter, navy water. It has no neatline on the web and the same double neatline as Haust in print (Nebula Shadow band, gold hairline). One saturated subject per plate, normally Cosmos Gold; everything else stays under L45. Printing a dark plate lays down a lot of ink: proof on the target paper before a run."
   }
 }
