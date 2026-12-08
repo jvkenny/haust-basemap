@@ -25,7 +25,7 @@ const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftsh
 for (const style of STYLES) {
   const pg = await b.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   pg.on('console', m => { if (m.type() === 'error') console.log('  console error:', m.text().slice(0, 300)); });
-  await pg.goto(`${HOST}/?style=${style}#10/41.88/-87.63`);
+  await pg.goto(`${HOST}/?style=${style}#10/41.88/-87.63`);   // add roman to the style list to shoot it
   await pg.waitForFunction('typeof map?.loaded === "function" && map.loaded()', null, { timeout: 60000 });
   await pg.addStyleTag({ content: '#bar,#zoom{display:none}' });
   for (const [name, c, z] of SET) {

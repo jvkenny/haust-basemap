@@ -4,7 +4,8 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const THEMES = ['topographic', 'canvas', 'atlas', 'dark'];
+const THEMES = ['topographic', 'canvas', 'atlas', 'dark', 'roman'];
+const FILE = { roman: 'roman' };   // every other theme is haust-<slug>.json
 
 // Glyphs: white-on-badge pictographs, 15x15 grid. `g` = glyph color, `b` = badge color (for knock-outs).
 const GLYPHS = {
@@ -65,14 +66,31 @@ function sheet(t) {
       <g transform="translate(2,2)">${GLYPHS[glyph](g, b)}</g></g>`);
     items[name] = { x, y: 0, width: ICON, height: ICON }; x += ICON;
   }
-  return { w: x, h: CELL, items,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${x}" height="${CELL}" viewBox="0 0 ${x} ${CELL}">${parts.join('')}</svg>` };
+  // Star-field grain (Roman): a seamless 256px tile of drawn dots, used as a fill pattern on water.
+  // Procedural, seeded, and ours: no telescope imagery is embedded.
+  let h = CELL;
+  if (t.starfield) {
+    const N = 256, sf = t.starfield; let seed = 20261207;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const stars = [];
+    for (let i = 0; i < 150; i++) {
+      const u = rnd(), big = u > 0.965, mid = u > 0.8;
+      const c = big ? (rnd() > 0.5 ? sf.warm : sf.cool) : mid ? sf.bright : sf.faint;
+      const r = big ? 0.75 : mid ? 0.5 : 0.36, o = big ? 0.6 : mid ? 0.4 : 0.26 + rnd() * 0.14;
+      // keep every dot whole inside the tile so the pattern has no seam
+      stars.push(`<circle cx="${(2 + rnd() * (N - 4)).toFixed(1)}" cy="${(2 + rnd() * (N - 4)).toFixed(1)}" r="${r}" fill="${c}" fill-opacity="${o.toFixed(2)}"/>`);
+    }
+    parts.push(`<g transform="translate(0,${CELL})">${stars.join('')}</g>`);
+    items.starfield = { x: 0, y: CELL, width: N, height: N }; h = CELL + N; x = Math.max(x, N);
+  }
+  return { w: x, h, items,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${x}" height="${h}" viewBox="0 0 ${x} ${h}">${parts.join('')}</svg>` };
 }
 
 fs.mkdirSync(path.join(ROOT, 'sprites'), { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 for (const slug of THEMES) {
-  const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'styles', `haust-${slug}.json`), 'utf8')).metadata['haust:tokens'];
+  const t = JSON.parse(fs.readFileSync(path.join(ROOT, 'styles', `${FILE[slug] || 'haust-' + slug}.json`), 'utf8')).metadata['haust:tokens'];
   const s = sheet(t);
   for (const k of [1, 2]) {
     const pg = await browser.newPage({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: k });
@@ -81,7 +99,7 @@ for (const slug of THEMES) {
     await pg.screenshot({ path: base + '.png', omitBackground: true, clip: { x: 0, y: 0, width: s.w, height: s.h } });
     await pg.close();
     const json = Object.fromEntries(Object.entries(s.items).map(([n, i]) => [n, {
-      x: i.x * k, y: 0, width: i.width * k, height: i.height * k, pixelRatio: k,
+      x: i.x * k, y: i.y * k, width: i.width * k, height: i.height * k, pixelRatio: k,
       ...(i.stretchX ? { stretchX: i.stretchX.map(r => r.map(v => v * k)), stretchY: i.stretchY.map(r => r.map(v => v * k)),
         content: i.content.map(v => v * k) } : {}) }]));
     fs.writeFileSync(base + '.json', JSON.stringify(json));

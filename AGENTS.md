@@ -26,6 +26,13 @@ Pick the style by job, not taste:
 | `atlas` | a narrative or historical map with a few routes or places on top. |
 | `dark` | the page is dark: dashboards, live desks. |
 
+There is one alternative outside the Haust family: **Roman** (`<host>/styles/roman.json`), a deep-space
+ground sampled from the first Nancy Grace Roman Space Telescope images (NASA, 7 Dec 2026). It is opt-in.
+Use it only when asked for, on a map with one luminous subject (night lights, flights, signals). Haust
+stays the default. Same anchors, sprites and fonts. Overlay colors for it come from
+`styles/roman-palette.json` (hero: Roman Gold), not from the Haust palette. Its water carries a faint drawn
+star-field (`roman-starfield` layer); hide that layer when the subject is itself points of light on water.
+
 Rules that keep maps built on these correct:
 
 - Always pass an anchor as the second argument to `addLayer`. Without it your layer covers the labels.
@@ -41,6 +48,8 @@ Rules that keep maps built on these correct:
 
 - **Edit `styles/build.mjs`, never `styles/haust-*.json`** (generated). Then `node styles/build.mjs`.
 - Colors live in `THEMES` as palette swatches or `mix(a, b, t)` of two. Do not add raw hex.
+- The Roman theme takes its swatches from `styles/roman-palette.json` (`R.*`), a copy of
+  `~/dev/.agents/skills/roman-palette/palette.json`. Edit the skill's file, validate it, then copy it here.
 - Road widths and the zoom where each class gets its casing live in `ROADS`.
 - Icons and shields are SVG in `build/sprites.mjs`; run it after changing theme colors or glyphs.
 - Type: EB Garamond names land and water, Roboto Condensed names what people built. Two families only.

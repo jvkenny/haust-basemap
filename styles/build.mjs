@@ -1,7 +1,7 @@
-// Haust basemap series: one tileset (OpenMapTiles schema), four styles.
-//   node styles/build.mjs            -> styles/haust-{topographic,canvas,atlas,dark}.json
+// Haust basemap series: one tileset (OpenMapTiles schema), four Haust styles and one alternative, Roman.
+//   node styles/build.mjs            -> styles/haust-{topographic,canvas,atlas,dark}.json, styles/roman.json
 //   node build/sprites.mjs           -> sprites/ (shields, dot, point icons) from the tokens in those files
-// Every color is a Haust swatch (styles/palette.json) or a stated mix of two.
+// Every color is a swatch (Haust: styles/palette.json, Roman: styles/roman-palette.json) or a stated mix of two.
 // Edit this file, never the generated JSON.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +11,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P = JSON.parse(fs.readFileSync(path.join(HERE, 'palette.json'), 'utf8'));
 const S = Object.fromEntries(Object.entries(P.swatches).map(([k, v]) => [k, v.hex]));
 const B = P.basemap, A = P.atlas, D = P.dark_mode;
+// Roman: the opt-in alternative, sampled from the Roman Space Telescope first images. Haust stays the default.
+const RP = JSON.parse(fs.readFileSync(path.join(HERE, 'roman-palette.json'), 'utf8'));
+const R = Object.fromEntries(Object.entries(RP.swatches).map(([k, v]) => [k, v.hex]));
 const WHITE = '#FFFFFF', BLACK = '#000000';
 
 // ---- color helpers ---------------------------------------------------------
@@ -118,6 +121,32 @@ const THEMES = {
     hill: { shadow: BLACK, highlight: S.silfra, accent: BLACK, exag: 0.15 },
     density: 0.9,
   },
+  roman: {
+    // Deep space: near-black land, navy water, and nothing brighter than a road label until data arrives.
+    // The ground stays under L20 so one saturated subject (Roman Gold, by default) carries the map.
+    name: 'Roman', file: 'roman', palette: `${RP.name} v${RP.version}`,
+    land: R.deep_field, water: R.intracluster, waterLine: mix(R.intracluster, R.veil, 0.45), shore: 0,
+    park: mix(R.deep_field, R.teal, 0.1), wood: mix(R.deep_field, R.teal, 0.14), farmland: R.deep_field,
+    wetland: mix(R.intracluster, R.teal, 0.12), sand: mix(R.deep_field, R.sodium, 0.07),
+    residential: R.deep_field, industrial: mix(R.deep_field, R.nebula_shadow, 0.22),
+    institutional: mix(R.deep_field, R.orion_rose, 0.08), cemetery: mix(R.deep_field, R.teal, 0.07),
+    airport: mix(R.deep_field, R.veil, 0.12), runway: mix(R.deep_field, R.cluster_grey, 0.25),
+    building: mix(R.deep_field, R.dusk, 0.8), buildingLine: mix(R.dusk, R.nebula_shadow, 0.45), buildingZoom: 13,
+    roadFill: mix(R.dusk, R.nebula_shadow, 0.55), roadCase: R.void, roadLow: mix(R.dusk, R.nebula_shadow, 0.5),
+    minorLow: mix(R.dusk, R.nebula_shadow, 0.2),
+    mwFill: mix(R.nebula_shadow, R.sodium, 0.2), mwCase: R.void, mwLow: mix(R.nebula_shadow, R.sodium, 0.24),
+    majFill: mix(R.nebula_shadow, R.haze, 0.35),
+    path: mix(R.dusk, R.haze, 0.45), rail: mix(R.dusk, R.haze, 0.5), transit: R.trapezium,
+    boundary: R.haze, label: R.starlight, labelMuted: R.cluster_grey, labelHood: R.cluster_grey,
+    labelWater: R.reflection, labelTransit: R.reflection,
+    labelPark: mix(R.cluster_grey, R.teal, 0.45), labelRoad: R.cluster_grey, halo: R.void, haloW: 1.9,
+    shieldFill: R.dusk, shieldI: R.veil, shieldIText: R.starlight, shieldIBand: R.carina_red,
+    hill: { shadow: BLACK, highlight: R.veil, accent: BLACK, exag: 0.12 },
+    // Fine star-field grain on open water only: land is where the data goes. Hide the layer when the
+    // subject is itself points of light: map.setLayoutProperty('roman-starfield', 'visibility', 'none').
+    starfield: { faint: R.cluster_grey, bright: R.starlight, warm: R.sodium, cool: R.blue_white },
+    density: 0.85,
+  },
 };
 const withDefaults = t => ({
   labelTransit: t.transit, shieldStroke: t.labelMuted, shieldText: t.label,
@@ -214,6 +243,8 @@ function layers(t) {
       'line-width': zoomW([[6, 0.4], [10, t.shore ? 0.8 : 1.2], [13, 2], [16, 5], [20, 18]]) } });
   add('water', 'fill', 'water', { filter: ['!', BRUNNEL.tunnel], paint: { 'fill-color': t.water } });
   // Shoreline fades out before the zooms where split water polygons would show their seams.
+  if (t.starfield) add('roman-starfield', 'fill', 'water', { filter: ['!', BRUNNEL.tunnel],
+    paint: { 'fill-pattern': 'starfield', 'fill-opacity': zoomC([[3, 0.9], [10, 0.75], [14, 0.5]]) } });
   if (t.shore) add('water-shore', 'line', 'water', { minzoom: 4, maxzoom: 13.5, filter: ['!', BRUNNEL.tunnel],
     paint: { 'line-color': t.shoreColor, 'line-opacity': zoomC([[4, 0.6], [11, 0.5], [13.5, 0]]),
       'line-width': zoomW([[4, 0.3], [10, 0.5], [13, 0.7]]) } });
@@ -480,11 +511,12 @@ const LAKE_LABELS = [
 // {base} and {area} are filled in by web/serve.mjs when it serves the style.
 const TILES = process.env.BASEMAP_TILES || 'pmtiles://{base}/tiles/{area}.pmtiles';
 const ASSETS = process.env.BASEMAP_ASSETS || '{base}';
+const fileOf = slug => THEMES[slug].file || `haust-${slug}`;
 for (const [slug, raw] of Object.entries(THEMES)) {
   const t = withDefaults(raw);
   const style = {
     version: 8, name: t.name,
-    metadata: { 'haust:theme': slug, 'haust:palette': `${P.name} v${P.version}`, 'haust:tokens': t },
+    metadata: { 'haust:theme': slug, 'haust:palette': t.palette || `${P.name} v${P.version}`, 'haust:tokens': t },
     center: [-87.63, 41.88], zoom: 11,
     glyphs: `${ASSETS}/fonts/{fontstack}/{range}.pbf`,
     sprite: `${ASSETS}/sprites/${slug}`,
@@ -500,8 +532,8 @@ for (const [slug, raw] of Object.entries(THEMES)) {
     },
     layers: layers(t),
   };
-  fs.writeFileSync(path.join(HERE, `haust-${slug}.json`), JSON.stringify(style, null, 1));
-  console.log(`haust-${slug}.json  ${style.layers.length} layers`);
+  fs.writeFileSync(path.join(HERE, `${fileOf(slug)}.json`), JSON.stringify(style, null, 1));
+  console.log(`${fileOf(slug)}.json  ${style.layers.length} layers`);
 }
 // ---- catalog: what an agent or a script needs to pick and load a style ------
 const USE = {
@@ -509,6 +541,7 @@ const USE = {
   canvas: 'Quiet neutral ground. Use under thematic overlays: choropleths, dot maps, heat maps, routes.',
   atlas: 'Printed historical-atlas look. Use for narrative and historical maps with a few routes or points on top.',
   dark: 'Dark ground. Use for dashboards, live desks and anything shown on a dark page.',
+  roman: 'Opt-in alternative to Haust, not a default. Deep-space ground for a map with one glowing subject: night lights, flights, signals, anything luminous. Overlay colors come from styles/roman-palette.json, not the Haust palette.',
 };
 fs.writeFileSync(path.join(HERE, 'catalog.json'), JSON.stringify({
   name: 'Haust Basemaps', schema: 'OpenMapTiles', tiles: TILES, area: '{area}',
@@ -516,8 +549,9 @@ fs.writeFileSync(path.join(HERE, 'catalog.json'), JSON.stringify({
   attribution: '© OpenStreetMap contributors · © OpenMapTiles',
   styles: Object.fromEntries(Object.entries(THEMES).map(([slug, raw]) => {
     const t = withDefaults(raw);
-    return [slug, { name: t.name, url: `${ASSETS}/styles/haust-${slug}.json`, use: USE[slug],
-      scheme: slug === 'dark' ? 'dark' : 'light', hillshade: !!t.hill,
+    return [slug, { name: t.name, url: `${ASSETS}/styles/${fileOf(slug)}.json`, use: USE[slug],
+      family: slug === 'roman' ? 'roman' : 'haust', palette: slug === 'roman' ? 'styles/roman-palette.json' : 'styles/palette.json',
+      scheme: slug === 'dark' || slug === 'roman' ? 'dark' : 'light', hillshade: !!t.hill,
       colors: { land: t.land, water: t.water, label: t.label, halo: t.halo } }];
   })),
   anchors: {
